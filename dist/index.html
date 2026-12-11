@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>声音地图册 · 把你走过的地方，按声音记下来</title>
+<meta name="description" content="录下你所在地方的声音，分析它的频谱性格，按时间轴拼成一张可以带走的声音地图长图。零注册，手机浏览器直接用。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- ============ 首页 ============ -->
+  <section id="view-home" class="view">
+    <header class="wordmark">
+      <span>声音地图册</span>
+      <small>S O U N D · A T L A S</small>
+    </header>
+
+    <div class="hero">
+      <p class="thesis">眼睛会替你挑重点，<b>耳朵不会</b>。</p>
+      <p class="thesis-sub">同一个路口，你记住的可能是招牌，也可能是那声喇叭。<br>把声音按时间轴记下来，你会得到一张和照片完全不同的地图。</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" id="btn-start" type="button">录下我现在这里<i></i></button>
+      <button class="btn-secondary" id="btn-demo" type="button">先听三个示例</button>
+    </div>
+    <p class="foot-note">零注册 · 手机浏览器直接用 · 全程在本机分析，不上传</p>
+  </section>
+
+  <!-- ============ 示例 ============ -->
+  <section id="view-demo" class="view" hidden>
+    <h2 class="stage-title">三个示例</h2>
+    <p class="lead">不用录音也能看完整个流程。三段都是<b>合成示例 · 非真实录音</b>，用来演示"不同地方会长出不同地图"。<span class="dim">（末班车那段能看出 1.15 秒一次的轨道接缝——那是真的周期。）</span></p>
+    <div class="preset-list" id="preset-list"></div>
+    <div class="actions">
+      <button class="btn-primary" id="btn-add-all" type="button">三段都收进地图册</button>
+      <button class="btn-secondary" id="btn-demo-back" type="button">← 回首页</button>
+    </div>
+  </section>
+
+  <!-- ============ 录音 ============ -->
+  <section id="view-record" class="view" hidden>
+    <h2 class="stage-title" id="rec-title">录下你现在所在的地方</h2>
+    <div class="rec-wrap">
+      <button class="rec-btn" id="btn-rec" type="button" aria-label="开始录音"><span id="rec-dot"></span><i id="rec-label">按住录音</i></button>
+      <p class="rec-time" id="rec-time">0:00</p>
+      <p class="rec-hint" id="rec-hint">手机麦克风对着外面就行，不用刻意找安静。最长 30 秒。</p>
+    </div>
+    <div class="rec-meta" id="rec-meta" hidden>
+      <label>这个地方叫什么<input id="in-name" type="text" maxlength="18" placeholder="例如：楼下菜场 / 地铁末班 / 老家院子"></label>
+      <label>什么时候<input id="in-when" type="text" maxlength="18" placeholder="例如：11 月 29 日 07:20"></label>
+    </div>
+    <div class="actions" id="rec-actions" hidden>
+      <button class="btn-primary" id="btn-keep" type="button">收进地图册</button>
+      <button class="btn-secondary" id="btn-redo" type="button">重录</button>
+    </div>
+    <p class="perm-note" id="perm-note" hidden></p>
+    <button class="btn-text" id="btn-rec-back" type="button">← 回首页</button>
+  </section>
+
+  <!-- ============ 分析中 ============ -->
+  <section id="view-analyze" class="view" hidden>
+    <h2 class="stage-title">正在听它</h2>
+    <div class="analyze-bar"><span id="analyze-fill"></span></div>
+    <p class="analyze-step" id="analyze-step">解码音频…</p>
+  </section>
+
+  <!-- ============ 单条结果 ============ -->
+  <section id="view-item" class="view" hidden>
+    <h2 class="stage-title" id="item-title">这条声音</h2>
+    <div class="item-card">
+      <canvas id="item-strip" width="760" height="300"></canvas>
+      <p class="item-name" id="item-name"></p>
+      <div class="traits" id="item-traits"></div>
+      <p class="guess" id="item-guess"></p>
+      <p class="guess-why" id="item-why"></p>
+      <p class="src-note" id="item-src"></p>
+    </div>
+    <div class="actions">
+      <button class="btn-primary" id="btn-to-atlas" type="button">打开地图册</button>
+      <button class="btn-secondary" id="btn-another" type="button">再录一条</button>
+    </div>
+  </section>
+
+  <!-- ============ 地图册 ============ -->
+  <section id="view-atlas" class="view" hidden>
+    <h2 class="stage-title">你的声音地图册</h2>
+    <p class="lead" id="atlas-lead">按时间轴从上往下排。每一条都是你在某个地方待过的证据。</p>
+    <div class="atlas-list" id="atlas-list"></div>
+    <p class="strip-legend">色带自上而下是极低→极高（20Hz–12kHz），一格越实代表那一刻该频段占比越大；底部红线是响度包络，和色带共用时间轴。</p>
+    <div class="actions">
+      <button class="btn-primary" id="btn-export" type="button">导出长图<i></i></button>
+      <button class="btn-secondary" id="btn-atlas-record" type="button">再加一条</button>
+    </div>
+    <p class="export-note" id="export-note" hidden></p>
+    <button class="btn-text" id="btn-atlas-back" type="button">← 回首页</button>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

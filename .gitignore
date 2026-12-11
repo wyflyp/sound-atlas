@@ -1,0 +1,15 @@
+# 依赖
+node_modules/
+package-lock.json
+
+# Qoder Sites 本地部署描述符（含账号/站点 ID，属机器本地状态）
+*.qoder.site
+*.qoder.site.bak-*
+
+# WorkBuddy 本地工作区状态
+.workbuddy/
+
+# 系统
+.DS_Store
+Thumbs.db
+*.log
